@@ -321,6 +321,24 @@ dialog{border:0}
  @keyframes vi{from{opacity:0;translate:0 10px}}
  @keyframes up{from{translate:0 100%}}
 }
+/* What I stopped */
+.kl{border-top:1px solid var(--navy)}
+.kill{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px 64px;padding:40px 0;border-bottom:1px solid var(--line)}
+.kill:last-child{border:0;padding-bottom:0}
+.kill .tag{display:block;font-size:14px;font-weight:500;color:var(--teal);margin-bottom:10px}
+.kill h3{font-size:clamp(25px,2.6vw,32px);color:var(--navy)}
+.kill .q{font:600 21px/1.3 "Source Serif 4",Georgia,serif;color:var(--navy);margin:0 0 16px}
+.kill dl{margin:0;display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:10px 24px;font-size:15.5px}
+.kill dt{font-weight:500;color:var(--ink)}.kill dd{margin:0;color:var(--mut);max-width:58ch}
+.kill .why{color:var(--ink)}
+.sec-h p a{color:var(--teal-d)}
+@media(max-width:900px){.kill{grid-template-columns:1fr}}
+@media(max-width:760px){
+ #stopped{background:var(--ivory);padding-top:14px}#stopped .sec-h h2{font-size:28px}
+ .kl{border:0}.kill,.kill:last-child{display:block;background:#fff;border:0;border-radius:var(--r);padding:22px 20px;margin-bottom:12px}
+ .kill h3{margin-bottom:12px}.kill .q{font-size:19px;margin-bottom:14px}
+ .kill dl{display:block}.kill dd{margin:2px 0 12px}.kill dd:last-child{margin-bottom:0}
+}
 /* Office Weeks sample */
 .owp{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;background:#35557a;color:#fff;padding:24px 20px;min-height:336px}
 .owp .n{font:600 46px/1 "Source Serif 4",Georgia,serif}.owp .n span{font:500 17px Inter,sans-serif;margin-left:6px}
@@ -335,7 +353,7 @@ dialog{border:0}
 <nav><div class="wrap">
  <img class="mini" alt="" hidden>
  <b>Kapil Bhagavatula</b>
- <a href="#impact">Impact</a><a href="#built">What I built</a><a href="#career">Career</a><a href="#expertise">Expertise</a>
+ <a href="#impact">Impact</a><a href="#built">What I built</a><a href="#stopped">What I stopped</a><a href="#career">Career</a><a href="#expertise">Expertise</a>
  <a class="cta" href="#contact">Contact</a>
 </div></nav>
 
@@ -374,7 +392,7 @@ dialog{border:0}
 <section class="band gh" id="built" data-v="projects"><div class="wrap">
  <div class="sec-h">
   <h2><span class="kick">What I built</span>Side projects, built to be useful</h2>
-  <p>These are side projects I take on because I love building useful things. I use AI to design and build them, which keeps me close to how software actually gets made.</p>
+  <p>These are side projects I take on because I love building useful things. I use AI to design and build them, which keeps me close to how software actually gets made. I also <a href="#stopped">stop some, and say why</a>.</p>
  </div>
  <article class="feat" id="ach">
   <div class="fh">
@@ -435,6 +453,30 @@ dialog{border:0}
   </article>
  </div>
  <p class="ghall">My public repositories: <a href="https://github.com/kapilbhagavatula">github.com/kapilbhagavatula</a></p>
+</div></section>
+
+<section class="band" id="stopped" data-v="projects"><div class="wrap">
+ <div class="sec-h">
+  <h2><span class="kick">What I stopped</span>What I chose not to build</h2>
+  <p>AI makes it quick to build things, so I look harder at whether they should be built. These are calls I made on my own side projects, and the question that settled each one.</p>
+ </div>
+ <div class="kl">
+  <article class="kill">
+   <div><span class="tag">Killed · December 2026</span><h3>Card spending dashboard</h3></div>
+   <div><p class="q">Can people already get this?</p>
+   <dl><dt>The idea</dt><dd>Connect your credit cards through Plaid and ask about your spending in plain language.</dd><dt>How far it got</dt><dd>Screens designed, Plaid developer account opened.</dd><dt>Why I stopped</dt><dd class="why">ChatGPT and Claude can already connect to accounts through Plaid and do the analysis. I would have been rebuilding something people can already use.</dd></dl></div>
+  </article>
+  <article class="kill">
+   <div><span class="tag">Shelved · December 2026</span><h3>AI shopping agent</h3></div>
+   <div><p class="q">Who pays for each conversation?</p>
+   <dl><dt>The idea</dt><dd>An assistant that asks why you’re shopping, suggests products, and buys only after you approve.</dd><dt>How far it got</dt><dd>An early prototype, then an architecture plan and MVP scope.</dd><dt>Why I stopped</dt><dd class="why">Every conversation would run up AI fees, against affiliate commissions of a few percent. I shelved it at the planning stage.</dd></dl></div>
+  </article>
+  <article class="kill">
+   <div><span class="tag">Ruled out · January 2027</span><h3>A shared database for Office Weeks</h3></div>
+   <div><p class="q">Do I want to run this for other people?</p>
+   <dl><dt>The idea</dt><dd>One hosted version where everyone signs in and I store the data.</dd><dt>How far it got</dt><dd>Ruled out at the design stage.</dd><dt>Why I stopped</dt><dd class="why">I would be managing logins and paying to run a tool I made for fun.</dd><dt>What I did instead</dt><dd>Each person’s log stays in their own Claude or Google account.</dd></dl></div>
+  </article>
+ </div>
 </div></section>
 
 <section class="band" id="bring" data-v="approach"><div class="wrap">
@@ -534,7 +576,9 @@ function show(el,top){
  root.dataset.view=v;
  document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('in',x.dataset.v===v));
  tabs.forEach(t=>t.dataset.t===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
- if(mq.matches)scrollTo({top:old===v?0:pos[v]||0,behavior:old===v?'smooth':'instant'});
+ if(!mq.matches)return;
+ if(el.id==='stopped'){el.scrollIntoView({behavior:old===v?'smooth':'instant'});return}
+ scrollTo({top:old===v?0:pos[v]||0,behavior:old===v?'smooth':'instant'});
 }
 show(target());
 document.addEventListener('click',e=>{
